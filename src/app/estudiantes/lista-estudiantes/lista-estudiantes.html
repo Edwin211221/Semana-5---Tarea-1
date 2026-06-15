@@ -1,0 +1,42 @@
+<div style="font-family: Arial, sans-serif; padding: 20px;">
+  <h2>Catálogo de Estudiantes</h2>
+
+  <div style="background-color: #f9f9f9; padding: 15px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #ccc;">
+    <h3>Agregar Nuevo</h3>
+    
+    <input type="text" [(ngModel)]="nuevoEstudiante.nombre" placeholder="Nombre completo" style="margin-right: 10px; padding: 5px;">
+    
+    <input type="text" [(ngModel)]="nuevoEstudiante.carrera" placeholder="Carrera" style="margin-right: 10px; padding: 5px;">
+    
+    <input type="number" [(ngModel)]="nuevoEstudiante.semestre" placeholder="Semestre" style="margin-right: 10px; padding: 5px; width: 80px;">
+    
+    <button (click)="guardarEstudiante()" style="padding: 6px 15px; background-color: #28a745; color: white; border: none; cursor: pointer; border-radius: 3px;">
+      Guardar
+    </button>
+  </div>
+
+  <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead style="background-color: #f2f2f2;">
+      <tr>
+        <th style="padding: 10px;">ID</th>
+        <th style="padding: 10px;">Nombre</th>
+        <th style="padding: 10px;">Carrera</th>
+        <th style="padding: 10px;">Semestre</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (estudiante of estudiantes; track estudiante.id) {
+        <tr>
+          <td style="padding: 10px;">{{ estudiante.id }}</td>
+          <td style="padding: 10px;">{{ estudiante.nombre }}</td>
+          <td style="padding: 10px;">{{ estudiante.carrera }}</td>
+          <td style="padding: 10px;">{{ estudiante.semestre }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" style="padding: 10px; text-align: center;">No hay estudiantes registrados o no se pudieron cargar.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
